@@ -80,7 +80,7 @@ const Home = () => {
             .select("coins")
             .eq("id", user.id)
             .single();
-          
+
           if (error) {
             console.error("Error fetching coins:", error);
             // If user doesn't exist yet, set default coins
@@ -244,7 +244,9 @@ const Home = () => {
                 <p className="text-[9px] md:text-xs uppercase tracking-[0.4em] text-white/60">
                   Coins
                 </p>
-                <p className="text-base md:text-2xl font-bold text-white">{coins}</p>
+                <p className="text-base md:text-2xl font-bold text-white">
+                  {coins}
+                </p>
               </div>
             </div>
             <button
@@ -301,7 +303,7 @@ const Home = () => {
           <Account />
         </header>
 
-        <main className="flex flex-1 flex-col items-center justify-center text-center px-4 py-8 md:py-12">
+        <main className="flex flex-1 flex-col gap-8 items-center justify-center text-center px-4 py-20 md:py-40">
           {/* Mobile: Show only ARD ARENA */}
           <div className="mb-6 md:hidden">
             <p className="text-2xl md:text-xs uppercase tracking-[0.6em] text-white/60">
@@ -311,13 +313,21 @@ const Home = () => {
               Mini Games - Major Fun
             </p>
           </div>
-          
+
           {/* Desktop: Keep original hero design */}
           <div className="hidden md:flex flex-1 flex-col items-center justify-center text-center">
             <p className="text-sm uppercase tracking-[0.7em] text-white/60">
               Get Ready
             </p>
           </div>
+
+          <button
+            onClick={() => router.push("/join")}
+            className={`${accentButton} md:hidden w-full max-w-[280px] h-14 text-base shadow-[0_0_20px_rgba(100,204,197,0.3)] hover:shadow-[0_0_30px_rgba(100,204,197,0.5)]`}
+          >
+            <Gamepad2 className="w-5 h-5" />
+            <span>JOIN ROOM</span>
+          </button>
         </main>
 
         <GameBrowser />
